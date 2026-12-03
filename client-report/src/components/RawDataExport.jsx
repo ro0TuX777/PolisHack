@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState } from "react";
+import { useAuth } from "react-oidc-context";
 import * as globals from "./globals";
 
 const getCurrentTimestamp = () => {
@@ -16,7 +17,39 @@ const getDownloadFilename = (file, conversation) => {
 };
 
 const RawDataExport = ({ conversation, report_id }) => {
-  const doShowDataLicenseTerms = ["pol.is", "preprod.pol.is", "localhost"].includes(
+  const auth = useAuth();
+  const [downloadError, setDownloadError] = useState(null);
+  const downloadExport = async (event) => {
+    event.preventDefault();
+    const link = event.currentTarget;
+    const url = link.href;
+    const filename = link.download;
+    setDownloadError(null);
+    try {
+      if (!auth.user?.access_token) {
+        throw new Error("Sign in through the administrator console, then return to this report to export data.");
+      }
+      const response = await fetch(url, {
+        headers: { Authorization: `Bearer ${auth.user.access_token}` },
+      });
+      if (!response.ok) {
+        throw new Error(response.status === 403
+          ? "Only consultation administrators and moderators can export these records."
+          : "The export could not be downloaded. Please try again.");
+      }
+      const objectUrl = URL.createObjectURL(await response.blob());
+      const anchor = document.createElement("a");
+      anchor.href = objectUrl;
+      anchor.download = filename;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(objectUrl);
+    } catch (error) {
+      setDownloadError(error.message);
+    }
+  };
+  const doShowDataLicenseTerms = Boolean(conversation.is_data_open) && ["pol.is", "preprod.pol.is", "localhost"].includes(
     window.location.hostname
   );
 
@@ -31,10 +64,11 @@ const RawDataExport = ({ conversation, report_id }) => {
       }}
     >
       <p style={{ wordBreak: "break-all", fontFamily: "monospace", fontSize: globals.fontSizes.medium }}>
-        <strong>Raw Data Export (Anonymous)</strong>
+        <strong>Raw Data Export (Restricted)</strong>
       </p>
+      {downloadError && <p role="alert">{downloadError} <a href="/home">Administrator sign-in</a></p>}
       <p style={{ wordBreak: "break-all", fontFamily: "monospace", fontStyle: "italic" }}>
-        {`The following data exports are anonymized. Participants are identifed by an integer representing the order in which they first voted. For a full description of files and columns, please see: `}
+        {`These exports contain pseudonymous participant records and are restricted to consultation administrators and moderators. Participants are identified by a system-generated integer; this does not establish voter eligibility or prevent duplicate participation. For a full description of files and columns, please see: `}
         <a href="https://compdemocracy.org/export/"> https://compdemocracy.org/export/ </a>
         {` and, for the vote sign of each file: `}
         <a href="https://github.com/compdemocracy/polis/blob/edge/docs/export-format.md">
@@ -45,8 +79,9 @@ const RawDataExport = ({ conversation, report_id }) => {
       <p style={{ wordBreak: "break-all", fontFamily: "monospace" }}>
         {`----------Summary: `}
         <a
+          onClick={downloadExport}
           download={getDownloadFilename("summary", conversation)}
-          href={`//${window.location.hostname}/api/v3/reportExport/${report_id}/summary.csv`}
+          href={`//${window.location.host}/api/v3/reportExport/${report_id}/summary.csv`}
           type="text/csv"
         >
           {getDownloadFilename("summary", conversation)}
@@ -55,8 +90,9 @@ const RawDataExport = ({ conversation, report_id }) => {
       <p style={{ wordBreak: "break-all", fontFamily: "monospace" }}>
         {`---------Comments: `}
         <a
+          onClick={downloadExport}
           download={getDownloadFilename("comments", conversation)}
-          href={`//${window.location.hostname}/api/v3/reportExport/${report_id}/comments.csv`}
+          href={`//${window.location.host}/api/v3/reportExport/${report_id}/comments.csv`}
           type="text/csv"
         >
           {getDownloadFilename("comments", conversation)}
@@ -66,8 +102,9 @@ const RawDataExport = ({ conversation, report_id }) => {
       <p style={{ wordBreak: "break-all", fontFamily: "monospace" }}>
         {`----Votes history: `}
         <a
+          onClick={downloadExport}
           download={getDownloadFilename("votes", conversation)}
-          href={`//${window.location.hostname}/api/v3/reportExport/${report_id}/votes.csv`}
+          href={`//${window.location.host}/api/v3/reportExport/${report_id}/votes.csv`}
           type="text/csv"
         >
           {getDownloadFilename("votes", conversation)}
@@ -77,8 +114,9 @@ const RawDataExport = ({ conversation, report_id }) => {
       <p style={{ wordBreak: "break-all", fontFamily: "monospace" }}>
         {`-----Votes matrix: `}
         <a
+          onClick={downloadExport}
           download={getDownloadFilename("participant-votes", conversation)}
-          href={`//${window.location.hostname}/api/v3/reportExport/${report_id}/participant-votes.csv`}
+          href={`//${window.location.host}/api/v3/reportExport/${report_id}/participant-votes.csv`}
           type="text/csv"
         >
           {getDownloadFilename("participant-votes", conversation)}
@@ -88,8 +126,9 @@ const RawDataExport = ({ conversation, report_id }) => {
       <p style={{ wordBreak: "break-all", fontFamily: "monospace" }}>
         {`Importance matrix: `}
         <a
+          onClick={downloadExport}
           download={getDownloadFilename("participant-importance", conversation)}
-          href={`//${window.location.hostname}/api/v3/reportExport/${report_id}/participant-importance.csv`}
+          href={`//${window.location.host}/api/v3/reportExport/${report_id}/participant-importance.csv`}
           type="text/csv"
         >
           {getDownloadFilename("participant-importance", conversation)}
@@ -99,8 +138,9 @@ const RawDataExport = ({ conversation, report_id }) => {
       <p style={{ wordBreak: "break-all", fontFamily: "monospace" }}>
         {`------Format (sign): `}
         <a
+          onClick={downloadExport}
           download={`${conversation.conversation_id}-format.json`}
-          href={`//${window.location.hostname}/api/v3/reportExport/${report_id}/format.json`}
+          href={`//${window.location.host}/api/v3/reportExport/${report_id}/format.json`}
           type="application/json"
         >
           {`${conversation.conversation_id}-format.json`}
@@ -110,8 +150,9 @@ const RawDataExport = ({ conversation, report_id }) => {
       <p style={{ wordBreak: "break-all", fontFamily: "monospace" }}>
         {`---Comment groups: `}
         <a
+          onClick={downloadExport}
           download={getDownloadFilename("comment-groups", conversation)}
-          href={`//${window.location.hostname}/api/v3/reportExport/${report_id}/comment-groups.csv`}
+          href={`//${window.location.host}/api/v3/reportExport/${report_id}/comment-groups.csv`}
           type="text/csv"
         >
           {getDownloadFilename("comment-groups", conversation)}
@@ -120,28 +161,28 @@ const RawDataExport = ({ conversation, report_id }) => {
 
       <div style={{ marginTop: "3em" }}>
         <p style={{ wordBreak: "break-all", fontFamily: "monospace" }}>
-          <strong>Public API endpoints (read only, Jupyter notebook friendly)</strong>
+          <strong>CSV API endpoints require administrator authentication</strong>
         </p>
         <p style={{ wordBreak: "break-all", fontFamily: "monospace" }}>
-          {`$ curl ${window.location.protocol}//${window.location.hostname}/api/v3/reportExport/${report_id}/summary.csv`}
+          {`$ curl -H "Authorization: Bearer <administrator-access-token>" ${window.location.protocol}//${window.location.host}/api/v3/reportExport/${report_id}/summary.csv`}
         </p>
         <p style={{ wordBreak: "break-all", fontFamily: "monospace" }}>
-          {`$ curl ${window.location.protocol}//${window.location.hostname}/api/v3/reportExport/${report_id}/comments.csv`}
+          {`$ curl -H "Authorization: Bearer <administrator-access-token>" ${window.location.protocol}//${window.location.host}/api/v3/reportExport/${report_id}/comments.csv`}
         </p>
         <p style={{ wordBreak: "break-all", fontFamily: "monospace" }}>
-          {`$ curl ${window.location.protocol}//${window.location.hostname}/api/v3/reportExport/${report_id}/votes.csv`}
+          {`$ curl -H "Authorization: Bearer <administrator-access-token>" ${window.location.protocol}//${window.location.host}/api/v3/reportExport/${report_id}/votes.csv`}
         </p>
         <p style={{ wordBreak: "break-all", fontFamily: "monospace" }}>
-          {`$ curl ${window.location.protocol}//${window.location.hostname}/api/v3/reportExport/${report_id}/participant-votes.csv`}
+          {`$ curl -H "Authorization: Bearer <administrator-access-token>" ${window.location.protocol}//${window.location.host}/api/v3/reportExport/${report_id}/participant-votes.csv`}
         </p>
         <p style={{ wordBreak: "break-all", fontFamily: "monospace" }}>
-          {`$ curl ${window.location.protocol}//${window.location.hostname}/api/v3/reportExport/${report_id}/participant-importance.csv`}
+          {`$ curl -H "Authorization: Bearer <administrator-access-token>" ${window.location.protocol}//${window.location.host}/api/v3/reportExport/${report_id}/participant-importance.csv`}
         </p>
         <p style={{ wordBreak: "break-all", fontFamily: "monospace" }}>
-          {`$ curl ${window.location.protocol}//${window.location.hostname}/api/v3/reportExport/${report_id}/comment-groups.csv`}
+          {`$ curl -H "Authorization: Bearer <administrator-access-token>" ${window.location.protocol}//${window.location.host}/api/v3/reportExport/${report_id}/comment-groups.csv`}
         </p>
         <p style={{ wordBreak: "break-all", fontFamily: "monospace" }}>
-          {`$ curl ${window.location.protocol}//${window.location.hostname}/api/v3/reportExport/${report_id}/format.json`}
+          {`$ curl -H "Authorization: Bearer <administrator-access-token>" ${window.location.protocol}//${window.location.host}/api/v3/reportExport/${report_id}/format.json`}
         </p>
       </div>
 

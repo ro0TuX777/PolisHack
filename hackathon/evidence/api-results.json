@@ -1,0 +1,39 @@
+[
+  {
+    "test": "AC01/02/05 exact configuration and seeds",
+    "status": "PASS",
+    "approved_seed_statements": 12,
+    "registration_required": false
+  },
+  {
+    "test": "Participant submission held for moderation",
+    "status": "PASS",
+    "test_tid": 13,
+    "pending_hidden": true,
+    "approved_visible": true
+  },
+  {
+    "test": "AC10 authenticated statement statistics and access-controlled exports",
+    "status": "PASS",
+    "permission_checks": 28,
+    "comment_rows": 14,
+    "count_columns": [
+      "agrees",
+      "disagrees",
+      "passes"
+    ]
+  },
+  {
+    "test": "AC09/11 native opinion groups and consensus data",
+    "status": "PASS",
+    "participants": 28,
+    "groups": 2,
+    "math_tick": 21,
+    "data_keys": [
+      "group-votes",
+      "repness",
+      "consensus",
+      "group-aware-consensus"
+    ]
+  }
+]

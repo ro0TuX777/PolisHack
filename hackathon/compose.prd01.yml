@@ -1,0 +1,6 @@
+# Apply after the base and local isolation overlays.
+services:
+  file-server:
+    build:
+      args:
+        SERVICE_URL: http://localhost:18080

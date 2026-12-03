@@ -1,0 +1,19 @@
+{
+  "title": "New Zealand's Parliamentary Term",
+  "question": "What should the length of New Zealand's parliamentary term be, and how should it be determined?",
+  "introduction": "This consultation explores public preferences regarding the length of New Zealand's parliamentary term and how that term should be determined.\n\nYou will be presented with a series of statements. For each statement, select Agree, Disagree or Pass.\n\nYour responses contribute to an evolving opinion map, helping identify shared perspectives, areas of disagreement and potential common ground among participants.\n\nThis is a non-binding demonstration of public consultation technology, not an official election or referendum. Please do not submit personal or confidential information.",
+  "statements": [
+    "The existing three-year term for Parliament should be retained.",
+    "Parliament should be elected every year.",
+    "The term of Parliament should be extended to four years.",
+    "One-third of MPs should face election each year on a rotating basis.",
+    "The term of Parliament should be extended to five years.",
+    "Voters should be able to decide the length of each parliamentary term.",
+    "Parliament should continue until voters choose to hold the next election.",
+    "Elections should be held at fixed dates every four years.",
+    "Voters should be able to trigger an early election by public vote.",
+    "Elections should be held at fixed dates every five years.",
+    "Parliament should be required to seek voter approval before extending its term.",
+    "The length of a parliamentary term should be decided by a nationwide vote."
+  ]
+}

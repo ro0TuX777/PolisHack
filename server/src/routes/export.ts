@@ -19,7 +19,7 @@ import { exportFormatJson } from "../votes/exportFormat";
 
 export async function handle_GET_reportExport(
   req: {
-    p: { rid: string; report_type: string };
+    p: { rid: string; report_type: string; uid?: number };
     headers: { host: string; "x-forwarded-proto": string };
   },
   res: ExpressResponse
@@ -30,6 +30,15 @@ export async function handle_GET_reportExport(
     if (!zid) {
       failJson(res, 404, "polis_error_data_unknown_report");
       return;
+    }
+
+    // A report link grants aggregate report access, not permission to export
+    // participant-level records. CSV files are restricted to moderators.
+    if (report_type.endsWith(".csv")) {
+      if (!req.p.uid || !(await isModerator(zid, req.p.uid))) {
+        failJson(res, 403, "polis_err_report_export_permissions");
+        return;
+      }
     }
 
     switch (report_type) {

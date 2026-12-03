@@ -13,19 +13,7 @@
     <% htmlWebpackPlugin.options.fontStylesheets.forEach(function (href) { %>
     <link href="<%= href %>" rel="stylesheet" />
     <% }) %>
-    <!-- 100% privacy-first analytics -->
-    <% if (htmlWebpackPlugin.options.isProduction) { %>
-    <script
-      data-collect-dnt="true"
-      async
-      src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
-    <noscript
-      ><img
-        src="https://queue.simpleanalyticscdn.com/noscript.gif?collect-dnt=true"
-        alt=""
-        referrerpolicy="no-referrer-when-downgrade"
-    /></noscript>
-    <% } %>
+    <!-- Third-party analytics disabled for the hackathon consultation. -->
     <style>
       * {
         font-variant-ligatures: none;

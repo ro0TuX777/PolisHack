@@ -376,6 +376,7 @@ export const appReady = helpersInitialized.then(
     app.get(
       "/api/v3/reportExport/:report_id/:report_type",
       moveToBody,
+      hybridAuthOptional(assignToP),
       need("report_id", getReportIdFetchRid, assignToPCustom("rid")),
       need("report_id", getStringLimitLength(1, 1000), assignToP),
       need("report_type", getStringLimitLength(1, 1000), assignToP),

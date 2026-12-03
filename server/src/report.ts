@@ -365,6 +365,7 @@ export async function sendCommentSummary(zid: number, res: ResponseLike) {
           "author-id": (row) => String(row.pid),
           agrees: (row) => String(row.agrees),
           disagrees: (row) => String(row.disagrees),
+          passes: (row) => String(row.pass),
           moderated: (row) => String(row.mod),
           importance: (row) => String(row.importance || 0),
           "comment-body": (row) => formatEscapedText(row.txt),

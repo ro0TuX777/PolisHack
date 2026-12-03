@@ -6,7 +6,13 @@ import { VictoryAnimation } from "victory-core";
 const Participant = ({ ptpt, tweenX, tweenY }) => {
   let picSize = ptpt.picture_size;
   return (
-    <g transform={"translate(" + tweenX + "," + tweenY + ")"}>
+    <g
+      transform={"translate(" + tweenX + "," + tweenY + ")"}
+      data-testid={ptpt.isSelf ? "participant-self-marker" : undefined}
+      role={ptpt.isSelf ? "img" : undefined}
+      aria-label={ptpt.isSelf ? "You — your position in the opinion map" : undefined}
+    >
+      {ptpt.isSelf ? <title>Your position, based on your recorded responses</title> : null}
       <clipPath id={"social_image_clip"}>
         <circle cx={0} cy={0} r={11} />
       </clipPath>
@@ -20,6 +26,11 @@ const Participant = ({ ptpt, tweenX, tweenY }) => {
         width={picSize * globals.ptptoiScaleFactor}
         height={picSize * globals.ptptoiScaleFactor}
       />
+      {ptpt.isSelf ? (
+        <text x={20} y={5} fill="#0077b6" stroke="white" strokeWidth={3} paintOrder="stroke" fontSize={14}>
+          You
+        </text>
+      ) : null}
     </g>
   );
 };

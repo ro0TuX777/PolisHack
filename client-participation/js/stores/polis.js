@@ -1625,7 +1625,9 @@ module.exports = function (params) {
     return _.keys(result).map(function (key) {
       var o = result[key];
       var votesVectorInAscii_adpu_format = o.votes || "";
-      var pid = parseInt(o.pid);
+      // The synthetic self bucket has no pid property. Preserve the actual
+      // participant id so projection uses votesByMe rather than an empty vector.
+      var pid = o.bid === -1 ? myPid : parseInt(o.pid);
 
       var temp = projectParticipant(pid, votesVectorInAscii_adpu_format);
       o.x = temp.proj.x;

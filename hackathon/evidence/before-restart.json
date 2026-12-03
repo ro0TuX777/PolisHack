@@ -1,0 +1,22 @@
+[
+  {
+    "conversation_id": "8ewrfr9j54",
+    "title": "[TEST \u2014 SYNTHETIC ONLY] New Zealand's Parliamentary Term",
+    "statements": 14,
+    "seeds": 12,
+    "votes": 337,
+    "voters": 32,
+    "native_participant_rows": 33,
+    "math_rows": 1
+  },
+  {
+    "conversation_id": "9tdmki2xse",
+    "title": "New Zealand's Parliamentary Term",
+    "statements": 12,
+    "seeds": 12,
+    "votes": 0,
+    "voters": 0,
+    "native_participant_rows": 1,
+    "math_rows": 1
+  }
+]

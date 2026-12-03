@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "scope": "PostgreSQL/API/math restart; persistent volume preserved",
+  "before_equals_after": true,
+  "hosted_redeployment": "BLOCKED"
+}

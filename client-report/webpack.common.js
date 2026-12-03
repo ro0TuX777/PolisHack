@@ -69,6 +69,7 @@ module.exports = {
     new BuildInfoPlugin(buildInfo, 'report'),
       new webpack.DefinePlugin({
         'process.env.POLIS_BUILD_INFO': JSON.stringify(buildInfo),
+      'process.env.SERVICE_URL': JSON.stringify(process.env.SERVICE_URL || ''),
       'process.env.AUTH_AUDIENCE': JSON.stringify(process.env.AUTH_AUDIENCE),
       'process.env.AUTH_NAMESPACE': JSON.stringify(process.env.AUTH_NAMESPACE),
       'process.env.AUTH_CLIENT_ID': JSON.stringify(process.env.AUTH_CLIENT_ID),

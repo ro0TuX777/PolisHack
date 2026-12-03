@@ -1,0 +1,17 @@
+import QRCode from 'qrcode';
+import jsQR from 'jsqr';
+import {PNG} from 'pngjs';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const s=JSON.parse(await fs.readFile(path.join(root,'scratch/hackathon/prd01-consultations.json'),'utf8'));
+const url=s.LIVE.url;
+const out=path.join(root,'hackathon/evidence');
+const buffer=await QRCode.toBuffer(url,{width:600,margin:4,errorCorrectionLevel:'M'});
+const png=PNG.sync.read(buffer);
+const decoded=jsQR(new Uint8ClampedArray(png.data),png.width,png.height);
+if(!decoded||decoded.data!==url)throw new Error('QR decoding verification failed');
+await fs.writeFile(path.join(out,'LIVE-LOCAL-ONLY-QR.png'),buffer);
+await fs.writeFile(path.join(out,'qr-verification.json'),JSON.stringify({url,decoded:decoded.data,status:'PASS',scope:'Local only; not reachable from other devices. Public QR blocked pending hosted HTTPS URL.'},null,2)+'\n');
+console.log('PASS decoded QR:',decoded.data,'LOCAL ONLY');

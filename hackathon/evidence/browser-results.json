@@ -1,0 +1,41 @@
+{
+  "results": [
+    {
+      "test": "AC01/02/05 LIVE introduction and voting without personal-data fields",
+      "status": "PASS",
+      "note": "Read-only LIVE page visit; no LIVE vote submitted"
+    },
+    {
+      "test": "LIVE insufficient-data state",
+      "status": "PASS"
+    },
+    {
+      "test": "AC03/06/07/08 desktop real votes, labelled self marker and movement",
+      "status": "PASS",
+      "before": "translate(225.688236417347,213.27628257502712)",
+      "after": "translate(127.57980744409781,200.3423333012828)",
+      "movementPixels": 98.95731847324318,
+      "mathTickBefore": 16,
+      "mathTickAfter": 18,
+      "participants": 28,
+      "groups": 2
+    },
+    {
+      "test": "Pseudonymous identity persists across refresh",
+      "status": "PASS",
+      "note": "Same browser/profile/origin; no cross-device or voter-eligibility claim"
+    },
+    {
+      "test": "AC04 mobile Chrome viewport and voting",
+      "status": "PASS",
+      "viewport": "390 × 844, touch-enabled Chrome emulation; physical iOS/Safari not tested"
+    },
+    {
+      "test": "Third-party analytics disabled in participant page",
+      "status": "PASS",
+      "externalRequests": []
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": []
+}

@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "browserSignIn": true,
+  "nativeReport": true,
+  "authenticatedDownload": true
+}

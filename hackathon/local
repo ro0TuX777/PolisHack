@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+export COMPOSE_PARALLEL_LIMIT=1
+exec docker compose -f docker-compose.yml -f docker-compose.dev.yml -f docker-compose.self-hosted.yml -f hackathon/compose.local.yml -f hackathon/compose.prd01.yml --profile postgres "$@"

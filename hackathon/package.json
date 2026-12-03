@@ -1,0 +1,13 @@
+{
+  "name": "polis-hackathon-qualification",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:browser": "node qualify-browser.mjs"
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "playwright-core": "1.58.2",
+    "qrcode": "1.5.4"
+  }
+}

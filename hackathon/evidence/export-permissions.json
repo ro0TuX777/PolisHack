@@ -1,0 +1,142 @@
+[
+  {
+    "role": "anonymous",
+    "file": "votes.csv",
+    "status": 403
+  },
+  {
+    "role": "anonymous",
+    "file": "comments.csv",
+    "status": 403
+  },
+  {
+    "role": "anonymous",
+    "file": "participant-votes.csv",
+    "status": 403
+  },
+  {
+    "role": "anonymous",
+    "file": "participant-importance.csv",
+    "status": 403
+  },
+  {
+    "role": "anonymous",
+    "file": "summary.csv",
+    "status": 403
+  },
+  {
+    "role": "anonymous",
+    "file": "comment-groups.csv",
+    "status": 403
+  },
+  {
+    "role": "anonymous",
+    "file": "comment-clusters.csv",
+    "status": 403
+  },
+  {
+    "role": "participant",
+    "file": "votes.csv",
+    "status": 403
+  },
+  {
+    "role": "participant",
+    "file": "comments.csv",
+    "status": 403
+  },
+  {
+    "role": "participant",
+    "file": "participant-votes.csv",
+    "status": 403
+  },
+  {
+    "role": "participant",
+    "file": "participant-importance.csv",
+    "status": 403
+  },
+  {
+    "role": "participant",
+    "file": "summary.csv",
+    "status": 403
+  },
+  {
+    "role": "participant",
+    "file": "comment-groups.csv",
+    "status": 403
+  },
+  {
+    "role": "participant",
+    "file": "comment-clusters.csv",
+    "status": 403
+  },
+  {
+    "role": "unrelated-oidc",
+    "file": "votes.csv",
+    "status": 403
+  },
+  {
+    "role": "unrelated-oidc",
+    "file": "comments.csv",
+    "status": 403
+  },
+  {
+    "role": "unrelated-oidc",
+    "file": "participant-votes.csv",
+    "status": 403
+  },
+  {
+    "role": "unrelated-oidc",
+    "file": "participant-importance.csv",
+    "status": 403
+  },
+  {
+    "role": "unrelated-oidc",
+    "file": "summary.csv",
+    "status": 403
+  },
+  {
+    "role": "unrelated-oidc",
+    "file": "comment-groups.csv",
+    "status": 403
+  },
+  {
+    "role": "unrelated-oidc",
+    "file": "comment-clusters.csv",
+    "status": 403
+  },
+  {
+    "role": "owner",
+    "file": "votes.csv",
+    "status": 200
+  },
+  {
+    "role": "owner",
+    "file": "comments.csv",
+    "status": 200
+  },
+  {
+    "role": "owner",
+    "file": "participant-votes.csv",
+    "status": 200
+  },
+  {
+    "role": "owner",
+    "file": "participant-importance.csv",
+    "status": 200
+  },
+  {
+    "role": "owner",
+    "file": "summary.csv",
+    "status": 200
+  },
+  {
+    "role": "owner",
+    "file": "comment-groups.csv",
+    "status": 200
+  },
+  {
+    "role": "owner",
+    "file": "comment-clusters.csv",
+    "status": 200
+  }
+]
