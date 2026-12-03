@@ -25,3 +25,7 @@ LIVE consultation http://localhost:18080/9tdmki2xse contains the twelve exact ap
 Active source branch: hackathon-dev. Changes are documented and locally validated; no hackathon-demo promotion. Source and detailed reports live in `.hackathon/upstream/hackathon/`. See PRD01_STATUS.md for the current handover, screenshots and acceptance matrix. Root checkpoint reports retain the original baseline record.
 
 Tracked changes now include the active You marker/projection correction, CSV permission/download/Pass-count fixes, analytics removal and report-origin configuration. Test scripts keep credentials/tokens in environment or ignored scratch state. A real hosted OIDC provider and GitHub target still need selecting; the active GITHUB_TOKEN is invalid, while local GitHub keyring sessions exist. No repository/account choice was inferred.
+
+## Confirmed source and cloud setup
+
+Validated feature commit ed785521cbd78737e0819678ce8aa60cbafe5486 is pushed to https://github.com/ro0TuX777/PolisHack/tree/hackathon-dev ; stable is also pushed. Northflank skill and CLI 0.17.0 are installed and authentication confirms rootuxs-team. enpea-demo is unrelated and excluded. Dedicated polis-hackathon lookup returned 404 in current scope; no project or cloud resources were created. Dedicated project/region/resource/cost, real hosted OIDC, demo promotion and public deployment approvals remain. See NORTHFLANK_READINESS.md.
