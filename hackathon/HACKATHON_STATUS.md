@@ -1,3 +1,5 @@
+> Update, 4 December 2026: the earlier paid inventory is superseded by the owner-approved free-only compact design. US Central project and private 512 MiB PostgreSQL/4 GiB disk are created; two application services and hosted Auth0 remain pending. Australia is not free-eligible. See NORTHFLANK_READINESS.md and hackathon/compact/ for current evidence and gates. Public launch is not approved.
+
 # Polis Hackathon status
 
 Updated 4 December 2026 (Pacific/Auckland).

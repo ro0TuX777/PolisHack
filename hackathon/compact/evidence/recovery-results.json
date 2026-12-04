@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "static_process_failure_exits_container": true,
+  "exit_code": 1,
+  "restart_database_web_math": true,
+  "before": {
+    "conversations": 1,
+    "comments": 12,
+    "votes": 606,
+    "participants": 53
+  },
+  "after": {
+    "conversations": 1,
+    "comments": 12,
+    "votes": 606,
+    "participants": 53
+  },
+  "persistent_counts_unchanged": true,
+  "scope": "Isolated local compact TEST containers only"
+}

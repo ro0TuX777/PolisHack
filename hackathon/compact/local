@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/../.."
+export COMPOSE_PARALLEL_LIMIT=1
+exec docker compose --project-name polis-compact-qualification --env-file .env -f hackathon/compact/compose.yml "$@"

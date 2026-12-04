@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "test": "Desktop native participant map through compact API/static service",
+      "status": "PASS"
+    },
+    {
+      "test": "Mobile anonymous voting and map through compact service",
+      "status": "PASS"
+    },
+    {
+      "test": "Administrator login, native report and authenticated export",
+      "status": "PASS"
+    },
+    {
+      "test": "No external analytics requests",
+      "status": "PASS"
+    }
+  ],
+  "externalRequests": [
+    "https://unpkg.com/tailwindcss@%5E2/dist/tailwind.min.css"
+  ],
+  "scope": "Local production-mode containers; X-Forwarded-Proto simulates the managed HTTPS ingress. Development OIDC is local only."
+}

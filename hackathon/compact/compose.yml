@@ -1,0 +1,95 @@
+name: polis-compact-qualification
+services:
+  db:
+    image: polis-hackathon-local-postgres:latest
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: polis-compact-test
+    command: [postgres, -c, shared_buffers=32MB, -c, max_connections=80, -c, work_mem=1MB]
+    volumes: [compact-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U postgres -d polis-compact-test']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    deploy:
+      resources:
+        limits: {memory: 256m, cpus: '0.1'}
+  web:
+    image: polis-hackathon/compact-web:local
+    build:
+      context: ../..
+      dockerfile: hackathon/compact/Dockerfile
+      target: compact
+      args:
+        NODE_ENV: production
+        AUTH_AUDIENCE: ${AUTH_AUDIENCE}
+        AUTH_CLIENT_ID: ${AUTH_CLIENT_ID}
+        AUTH_ISSUER: ${AUTH_ISSUER}
+        AUTH_NAMESPACE: ${AUTH_NAMESPACE}
+        OIDC_CACHE_KEY_PREFIX: ${OIDC_CACHE_KEY_PREFIX}
+        OIDC_CACHE_KEY_ID_TOKEN_SUFFIX: ${OIDC_CACHE_KEY_ID_TOKEN_SUFFIX}
+        EMBED_SERVICE_HOSTNAME: localhost:18081
+        SERVICE_URL: http://localhost:18081
+    env_file: [../../.env]
+    environment:
+      NODE_ENV: production
+      DEV_MODE: 'false'
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/polis-compact-test
+      DATABASE_SSL: 'false'
+      API_SERVER_PORT: '5000'
+      API_DEV_HOSTNAME: localhost:18081
+      API_PROD_HOSTNAME: localhost:18081
+      DOMAIN_OVERRIDE: localhost:18081
+      STATIC_FILES_HOST: 127.0.0.1
+      STATIC_FILES_PORT: '8080'
+      STATIC_FILES_ADMIN_PORT: '8080'
+      STATIC_FILES_PARTICIPATION_PORT: '8080'
+      PUBLIC_SERVICE_URL: http://localhost:18081/api/v3
+      MATH_ENV: compact
+      PARTICIPATION_POOL_MAX: '2'
+      PARTICIPATION_READ_POOL_MAX: '2'
+      SERVER_LOG_LEVEL: warn
+      DD_TRACE_ENABLED: 'false'
+      NODE_EXTRA_CA_CERTS: /root/.simulacrum/certs/rootCA.pem
+    ports: ['127.0.0.1:18081:5000']
+    volumes:
+      - ../../server/keys:/app/keys:ro
+      - ${AUTH_CERTS_PATH}:/root/.simulacrum/certs:ro
+    extra_hosts: ['host.docker.internal:host-gateway']
+    depends_on:
+      db: {condition: service_healthy}
+    deploy:
+      resources:
+        limits: {memory: 512m, cpus: '0.2'}
+  math:
+    image: polis-hackathon/math:local
+    build:
+      context: ../../delphi
+      additional_contexts:
+        queue-rs: ../../queue-rs
+      target: final
+      args:
+        USE_CPU_TORCH: 'true' 
+    command: [python, scripts/math_poller.py]
+    environment:
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/polis-compact-test
+      DATABASE_SSL_MODE: disable
+      MATH_ENV: compact
+      MATH_POLLER_ALLOW_HOSTNAME_IDENTITY: '1'
+      MATH_WORKER_POOL_SIZE: '1'
+      MATH_CONV_CACHE_CAP: '10'
+      MATH_CONV_CACHE_MB: '64'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      LOG_LEVEL: WARN
+      DD_TRACE_ENABLED: 'false'
+    depends_on:
+      db: {condition: service_healthy}
+    deploy:
+      resources:
+        limits: {memory: 512m, cpus: '0.2'}
+volumes:
+  compact-data:
