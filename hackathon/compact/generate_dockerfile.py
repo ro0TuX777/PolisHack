@@ -46,3 +46,14 @@ for line in math.splitlines():
 math='\n'.join(lines).replace('uv pip install', 'uv pip install --no-cache')+'\n\nFROM final AS math\nCMD ["python", "scripts/math_poller.py"]\n'
 (root/'hackathon/compact/math.Dockerfile').write_text(math)
 (root/'hackathon/compact/math.Dockerfile.dockerignore').write_text(ignore)
+# The native migration runner, adapted to a repository-root Git build context.
+migrate=(root/'server/Dockerfile-db').read_text()
+migrate=migrate.replace('COPY --from=queue-rs . .','COPY queue-rs/ ./')
+migrate=migrate.replace('COPY ./postgres/','COPY server/postgres/')
+migrate+='''
+COPY hackathon/compact/migrate.sh /usr/local/bin/polis-migrate-cloud
+COPY hackathon/compact/migration-grants.sql /app-grants.sql
+CMD ["sh", "/usr/local/bin/polis-migrate-cloud"]
+'''
+(root/'hackathon/compact/migrate.Dockerfile').write_text(migrate)
+(root/'hackathon/compact/migrate.Dockerfile.dockerignore').write_text(ignore)
