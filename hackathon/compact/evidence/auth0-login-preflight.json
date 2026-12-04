@@ -1,0 +1,9 @@
+{
+  "http_status": 200,
+  "host": "dev-384d8r1a5dka61ng.us.auth0.com",
+  "path": "/u/login",
+  "username_input": true,
+  "login_text": true,
+  "scope": "Cookie-preserving HTTP authorization/login-page preflight only; no credentials or token exchange; Chrome navigation timed out separately.",
+  "status": "PASS"
+}

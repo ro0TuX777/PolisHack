@@ -16,7 +16,7 @@ The US$84/month separate-service proposal is superseded by the compact two-servi
 | Database minimum | 256 MiB/.1 CPU rejected: Invalid PostgreSQL addon CPU size: Received 0.1, must be >=0.2. Supported minimum accepted without billing/upgrade request |
 | Application services | polis-web and polis-math created, nf-compute-20; both scaled to zero, CI/CD disabled, zero builds, no public ports |
 | Git integration | Read-only repository-access check confirms publicRepo=true, accessible=true, reason=public for ro0TuX777/PolisHack on hackathon-dev; linked account is not needed for public clone |
-| Auth0 Free | CLI 1.40.0 installed; owner browser device authorization failed: User is not authorized; no Auth0 cloud configuration created yet |
+| Auth0 Free | CLI 1.40.0 authenticated to dev-384d8r1a5dka61ng.us.auth0.com; dedicated SPA/API/login Action configured and read back; public auth inputs saved on paused polis-web; no paid features enabled |
 | Public deployment | Not launched |
 | enpea-demo | Explicitly deleted after owner confirmation; unrelated to Polis |
 
@@ -30,8 +30,10 @@ Repository: https://github.com/ro0TuX777/PolisHack, hackathon-dev. No hackathon-
 
 ## Remaining gates
 
-Complete Auth0 owner login and configure a dedicated SPA/API/claims Action, verify build eligibility, qualify hosted images, link private DB secrets/TLS CA, inject stable participant signing keys, apply/check migrations, and perform hosted acceptance. Keep all application ports private until public launch approval. Never deploy the development OIDC simulator.
+Auth0 configuration is complete. Verify build eligibility, qualify hosted images, link private DB secrets/TLS CA, inject stable participant signing keys, apply/check migrations, and perform hosted acceptance, including actual Auth0 browser login/logout and callback/token checks. Keep all application ports private until public launch approval. Never deploy the development OIDC simulator.
 
 Sources: https://northflank.com/pricing , https://api.northflank.com/v1/plans , https://auth0.com/pricing .
 
 Read-back evidence: hackathon/compact/evidence/cloud-inventory.json. Both application services are paused, deployment.instances=0, disabledCI=true and disabledCD=true; no builds have run. The configured default build plan is not a free-build entitlement check. Do not trigger hosted builds until Sandbox build eligibility has been verified.
+
+Auth0 evidence: hackathon/compact/evidence/auth0-configuration.json and auth0-login-preflight.json. Three synthetic server Action checks passed; a cookie-preserving HTTP PKCE request reaches the hosted login form. Chrome navigation timed out; real end-to-end browser sign-in is not yet qualified.

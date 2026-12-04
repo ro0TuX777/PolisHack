@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "tenant": "dev-384d8r1a5dka61ng.us.auth0.com",
+  "application": {
+    "name": "Polis Hackathon Admin",
+    "client_id": "v63Ba4jfro2iRtCbTXKZ7rMMO1jJjgC8",
+    "app_type": "spa",
+    "token_endpoint_auth_method": "none",
+    "callbacks": [
+      "https://http--polis-web--yxmzvxbl74fy.code.run"
+    ],
+    "allowed_logout_urls": [
+      "https://http--polis-web--yxmzvxbl74fy.code.run/home2"
+    ],
+    "web_origins": [
+      "https://http--polis-web--yxmzvxbl74fy.code.run"
+    ],
+    "allowed_origins": [
+      "https://http--polis-web--yxmzvxbl74fy.code.run"
+    ],
+    "grant_types": [
+      "authorization_code"
+    ]
+  },
+  "api": {
+    "id": "6b12073952a369db63fbfdaf",
+    "name": "Polis Hackathon API",
+    "identifier": "https://polis-hackathon/api",
+    "signing_alg": "RS256",
+    "allow_offline_access": false,
+    "token_lifetime": 3600
+  },
+  "action": {
+    "id": "e9a60564-e436-4aad-a77e-95d985c2a2f5",
+    "name": "Polis Hackathon Claims",
+    "deployed": true,
+    "runtime": "node22",
+    "bound_to_post_login": true,
+    "audience_scoped": true
+  },
+  "action_tests": [
+    {
+      "name": "verified-polis",
+      "status": "PASS",
+      "commands": [
+        {
+          "name": "https://pol.is/email",
+          "target": "accessToken",
+          "type": "SetCustomClaim",
+          "value": "synthetic@example.invalid"
+        },
+        {
+          "name": "https://pol.is/name",
+          "target": "accessToken",
+          "type": "SetCustomClaim",
+          "value": "Synthetic Action Check"
+        },
+        {
+          "name": "https://pol.is/email_verified",
+          "target": "accessToken",
+          "type": "SetCustomClaim",
+          "value": true
+        },
+        {
+          "name": "https://pol.is/user_id",
+          "target": "accessToken",
+          "type": "SetCustomClaim",
+          "value": "auth0|synthetic-action-check"
+        },
+        {
+          "name": "https://pol.is/connection_strategy",
+          "target": "accessToken",
+          "type": "SetCustomClaim",
+          "value": "auth0"
+        }
+      ]
+    },
+    {
+      "name": "unverified-polis",
+      "status": "PASS",
+      "commands": [
+        {
+          "name": "https://pol.is/email",
+          "target": "accessToken",
+          "type": "SetCustomClaim",
+          "value": "synthetic@example.invalid"
+        },
+        {
+          "name": "https://pol.is/name",
+          "target": "accessToken",
+          "type": "SetCustomClaim",
+          "value": "Synthetic Action Check"
+        },
+        {
+          "name": "https://pol.is/email_verified",
+          "target": "accessToken",
+          "type": "SetCustomClaim",
+          "value": false
+        },
+        {
+          "name": "https://pol.is/user_id",
+          "target": "accessToken",
+          "type": "SetCustomClaim",
+          "value": "auth0|synthetic-action-check"
+        },
+        {
+          "name": "https://pol.is/connection_strategy",
+          "target": "accessToken",
+          "type": "SetCustomClaim",
+          "value": "auth0"
+        }
+      ]
+    },
+    {
+      "name": "other-api",
+      "status": "PASS",
+      "commands": []
+    }
+  ],
+  "northflank": {
+    "public_auth_config_saved": true,
+    "service": "polis-web",
+    "instances": 0,
+    "public_ports": 0
+  },
+  "scope": "Configuration read-back, synthetic Auth0 server Action tests and HTTP login-page preflight. Real administrator login, callback, token verification by hosted Polis, moderation and exports remain untested. No paid plan/features enabled."
+}

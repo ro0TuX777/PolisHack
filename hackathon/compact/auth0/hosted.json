@@ -1,0 +1,10 @@
+{
+  "tenant": "dev-384d8r1a5dka61ng.us.auth0.com",
+  "origin": "https://http--polis-web--yxmzvxbl74fy.code.run",
+  "client_id": "v63Ba4jfro2iRtCbTXKZ7rMMO1jJjgC8",
+  "audience": "https://polis-hackathon/api",
+  "namespace": "https://pol.is/",
+  "application_name": "Polis Hackathon Admin",
+  "api_id": "6b12073952a369db63fbfdaf",
+  "action_id": "e9a60564-e436-4aad-a77e-95d985c2a2f5"
+}

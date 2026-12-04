@@ -1,5 +1,7 @@
 // Auth0 post-login Action. No participant registration or elevated roles.
 exports.onExecutePostLogin = async (event, api) => {
+  // The login flow is tenant-wide; emit Polis claims only for its API.
+  if (event.resource_server?.identifier !== 'https://polis-hackathon/api') return;
   const namespace = 'https://pol.is/';
   const claims = {
     email: event.user.email,
