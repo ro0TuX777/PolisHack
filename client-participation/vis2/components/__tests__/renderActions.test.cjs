@@ -183,3 +183,28 @@ test("empty comment input renders no comment actions and preserves localized lab
   assert.deepEqual(elements(element, "button"), []);
   assert.match(renderToStaticMarkup(element), /Public comments/);
 });
+
+const HullLabels = load(path.resolve(__dirname, "../hullLabels.js")).default;
+test("hull labels match sparse group IDs and dispatch the actual selected group", () => {
+  const clicked = [];
+  const element = React.createElement(HullLabels, {
+    groups: { 1: { id: 1, "n-members": 97 }, 2: { id: 2, "n-members": 51 } },
+    centroids: [{ gid: 2, x: 20, y: 30 }, { gid: 1, x: 40, y: 50 }],
+    selectedGroup: 2,
+    handleClick: id => clicked.push(id)
+  });
+  const html = renderToStaticMarkup(element);
+  assert.match(html, /translate\(20,30\)/);
+  const groups = elements(element, "g").filter(e => e.props.onClick);
+  assert.deepEqual(groups.map(e => e.props.transform), ["translate(20,30)", "translate(40,50)"]);
+  groups.forEach(e => e.props.onClick());
+  assert.deepEqual(clicked, [2, 1]);
+  assert.deepEqual(elements(element, "text").map(e => e.props.children), ["C", 51, "B", 97]);
+});
+test("hull labels tolerate a temporarily missing group vote record", () => {
+  const element = React.createElement(HullLabels, {
+    groups: {}, centroids: [{ gid: 2, x: 20, y: 30 }], handleClick: () => assert.fail()
+  });
+  assert.doesNotThrow(() => renderToStaticMarkup(element));
+  assert.deepEqual(elements(element, "text"), []);
+});

@@ -78,16 +78,24 @@ const HullLabels = ({ groups, centroids, selectedGroup, handleClick }) => {
     return null;
   }
 
+  // Native math group IDs can be sparse and differ from centroid array indices.
+  const groupsById = {};
+  Object.values(groups).forEach((group) => {
+    groupsById[group.id] = group;
+  });
+
   return (
     <g>
-      {centroids.map((centroid, i) => {
+      {centroids.map((centroid) => {
+        const group = groupsById[centroid.gid];
+        if (!group) return null;
         return (
           <Label
             handleClick={handleClick}
-            key={groups[i].id}
+            key={group.id}
             selectedGroup={selectedGroup}
-            gid={groups[i].id}
-            ptptCount={groups[i]["n-members"]}
+            gid={group.id}
+            ptptCount={group["n-members"]}
             centroid={centroid}
           />
         );

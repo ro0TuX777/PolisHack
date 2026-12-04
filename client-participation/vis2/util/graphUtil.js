@@ -303,6 +303,7 @@ const graphUtil = (comments, math, badTids, ptptois) => {
 
   let groupCentroids = (math["group-clusters"] || []).map((group) => {
     return {
+      gid: group.id,
       x: xx(group.center[0]),
       y: yy(group.center[1]),
       collideRadius: 40

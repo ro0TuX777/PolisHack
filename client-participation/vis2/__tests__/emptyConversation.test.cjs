@@ -106,3 +106,16 @@ test("populated majority statement preserves its percentage", () => {
   );
   assert.ok(result.includes("80 percent agreed on 0"));
 });
+
+test("centroids retain native sparse group identity through the real graph transform", () => {
+  const { graphUtil } = entry(() => ({ render() {} }));
+  const math = emptyMath();
+  math["base-clusters"] = { id: [0, 1], x: [-1, 1], y: [-1, 1], count: [5, 7], members: [[0], [1]] };
+  math["group-clusters"] = [
+    { id: 2, center: [1, 1], members: [1] },
+    { id: 1, center: [-1, -1], members: [0] }
+  ];
+  const result = graphUtil([], math, {}, []);
+  assert.deepEqual(Array.from(result.groupCentroids, c => c.gid), [2, 1]);
+  assert.ok(result.groupCentroids.every(c => Number.isFinite(c.x) && Number.isFinite(c.y)));
+});
