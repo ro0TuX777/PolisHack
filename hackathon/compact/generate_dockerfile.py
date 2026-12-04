@@ -27,7 +27,7 @@ HEALTHCHECK --interval=10s --start-period=60s --timeout=5s --retries=6 CMD node 
 ENTRYPOINT ["/sbin/tini", "--", "/usr/local/bin/polis-compact"]
 '''
 (root/'hackathon/compact/Dockerfile').write_text(api+'\n'+static+'\n'+runtime)
-ignore=(root/'.dockerignore').read_text()+'\nserver/keys/\n.local-certs/\nscratch/\nhackathon/evidence/\nhackathon/compact/evidence/\n**/__pycache__/\n'
+ignore='\n'.join(line.rstrip() for line in (root/'.dockerignore').read_text().splitlines())+'\n'+'\nserver/keys/\n.local-certs/\nscratch/\nhackathon/evidence/\nhackathon/compact/evidence/\n**/__pycache__/\n'
 (root/'hackathon/compact/Dockerfile.dockerignore').write_text(ignore)
 print('Generated compact Dockerfile from upstream API/static Dockerfiles')
 # Adapt only COPY source roots so the math image also builds from one Git root

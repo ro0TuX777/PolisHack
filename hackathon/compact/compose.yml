@@ -71,7 +71,7 @@ services:
         queue-rs: ../../queue-rs
       target: final
       args:
-        USE_CPU_TORCH: 'true' 
+        USE_CPU_TORCH: 'true'
     command: [python, scripts/math_poller.py]
     environment:
       DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/polis-compact-test

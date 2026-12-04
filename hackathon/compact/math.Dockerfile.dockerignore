@@ -81,7 +81,7 @@ delphi/umap_narrative/cache
 delphi/umap_narrative/*.pkl
 delphi/umap_narrative/*.joblib
 delphi/eda_notebooks/*.ipynb
-delphi/tests/profile_data 
+delphi/tests/profile_data
 
 # file-server and client apps
 build/

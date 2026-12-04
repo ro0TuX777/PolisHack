@@ -1,0 +1,64 @@
+{
+  "projectId": "polis-hackathon",
+  "teamId": "rootuxs-team",
+  "environment": "Default",
+  "region": "us-central",
+  "free_only_approval": true,
+  "public_launch_approved": false,
+  "services": [
+    {
+      "id": "polis-web",
+      "plan": "nf-compute-20",
+      "instances": 0,
+      "disabledCI": true,
+      "publicPorts": 0,
+      "builds": 0,
+      "source": {
+        "projectUrl": "https://github.com/ro0TuX777/PolisHack",
+        "projectType": "github",
+        "projectBranch": "hackathon-dev",
+        "dockerFilePath": "/hackathon/compact/Dockerfile",
+        "dockerWorkDir": "/"
+      }
+    },
+    {
+      "id": "polis-math",
+      "plan": "nf-compute-20",
+      "instances": 0,
+      "disabledCI": true,
+      "publicPorts": 0,
+      "builds": 0,
+      "source": {
+        "projectUrl": "https://github.com/ro0TuX777/PolisHack",
+        "projectType": "github",
+        "projectBranch": "hackathon-dev",
+        "dockerFilePath": "/hackathon/compact/math.Dockerfile",
+        "dockerWorkDir": "/"
+      }
+    }
+  ],
+  "database": {
+    "id": "polis-db",
+    "status": "running",
+    "deployment": {
+      "replicas": 1,
+      "storageClass": "nvme",
+      "storageSize": 4096,
+      "planId": "nf-compute-20",
+      "region": "us-central"
+    },
+    "networking": {
+      "ipPolicies": [],
+      "tlsEnabled": true,
+      "externalAccessEnabled": false,
+      "vpcAccessible": false
+    },
+    "version": "17"
+  },
+  "repositoryAccess": {
+    "publicRepo": true,
+    "accessible": true,
+    "reason": "public"
+  },
+  "scope": "Provisioned configuration only. No hosted application build, migrations, auth or application health qualification yet."
+}
