@@ -1,23 +1,34 @@
 // Copyright (C) 2012-present, The Authors. This program is free software: you can redistribute it and/or  modify it under the terms of the GNU Affero General Public License, version 3, as published by the Free Software Foundation. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Affero General Public License for more details. You should have received a copy of the GNU Affero General Public License along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-var _ = require("lodash");
 var $ = require("jquery");
 
 // bootstrap initial bulk ajax call.
 // we don't have promises until main bundle loads, so this is going to be crappy.
 var p = window.preload;
 
-function makeListener(dfd) {
+// Null is a completed response (for example, a voter with no statements left).
+// Distinguish it from a response that has not arrived yet.
+function hasPreload(field) {
+  return Object.prototype.hasOwnProperty.call(p, field);
+}
+
+// participationInit may return the server cache envelope; polling returns the
+// math record directly. Give consumers the same shape in either case.
+function unwrapMath(data) {
+  return data && data.asPOJO ? data.asPOJO : data;
+}
+
+function makeListener(dfd, transform) {
   return function (err, data) {
     if (err) {
       dfd.reject();
     } else {
-      dfd.resolve(data);
+      dfd.resolve(transform ? transform(data) : data);
     }
   };
 }
 
-var firstCommentPromise = p.firstComment
+var firstCommentPromise = hasPreload("firstComment")
   ? $.Deferred().resolve(p.firstComment)
   : (function () {
       var dfd = $.Deferred();
@@ -33,7 +44,7 @@ var firstConvPromise = p.firstConv
       return dfd.promise();
     })();
 
-var firstUserPromise = p.firstUser
+var firstUserPromise = hasPreload("firstUser")
   ? $.Deferred().resolve(p.firstUser)
   : (function () {
       var dfd = $.Deferred();
@@ -41,7 +52,7 @@ var firstUserPromise = p.firstUser
       return dfd.promise();
     })();
 
-var firstPtptPromise = p.firstPtpt
+var firstPtptPromise = hasPreload("firstPtpt")
   ? $.Deferred().resolve(p.firstPtpt)
   : (function () {
       var dfd = $.Deferred();
@@ -57,11 +68,11 @@ var firstVotesByMePromise = p.firstVotesByMe
       return dfd.promise();
     })();
 
-var firstMathPromise = _.isObject(p.firstMath)
-  ? $.Deferred().resolve(p.firstMath)
+var firstMathPromise = hasPreload("firstMath")
+  ? $.Deferred().resolve(unwrapMath(p.firstMath))
   : (function () {
       var dfd = $.Deferred();
-      p.firstMathListener = makeListener(dfd);
+      p.firstMathListener = makeListener(dfd, unwrapMath);
       return dfd.promise();
     })();
 
