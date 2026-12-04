@@ -11,7 +11,7 @@ Use an owner-controlled Free tenant. Do not enable paid features or trials as a
 deployment dependency. Participants remain anonymous; OIDC is for administrators.
 
 Configured future managed HTTPS origin: `https://http--polis-web--yxmzvxbl74fy.code.run`.
-The service remains private and paused. The dedicated SPA application is named `Polis Hackathon Admin`, using
+The web service is now public and running; /signin reaches Auth0. The dedicated SPA application is named `Polis Hackathon Admin`, using
 authorization code with PKCE and token endpoint authentication method `none`.
 Set the exact HTTPS origin as its callback and allowed web origin, and
 `<origin>/home2` as its logout URL. Do not use wildcards. The native admin client
@@ -53,13 +53,13 @@ Sources: [Application settings](https://auth0.com/docs/get-started/applications/
   unrelated API audience. Test payloads are synthetic; no user accounts or
   consultation votes were created by these checks.
 - A cookie-preserving HTTP authorization request with PKCE reached `/u/login`
-  with HTTP 200 and a username input. Chrome navigation timed out, so successful
-  browser login is not claimed. Initial HTTP probes omitted cookies and were
+  with HTTP 200 and a username input. The early direct Chrome probe timed out; the later public Polis-to-Auth0 browser
+  redirect test passed. Full owner credential login/token exchange is not claimed. Initial HTTP probes omitted cookies and were
   corrected to maintain the Auth0 login session. The first Action-test probes
   omitted Auth0's `event_shape: version`; corrected requests passed.
 - Northflank polis-web now has the public Auth0 runtime/build inputs. Existing
-  maps were backed up privately and preserved. It remains at zero instances
-  with CI disabled and no public ports.
+  maps were backed up privately and preserved. It was subsequently activated at one instance with public web HTTPS; CI remains
+  disabled. See ../evidence/cloud-inventory.json.
 - Hosted callback/token validation, real verified-email owner login/logout,
   moderation and permission checks still require the built hosted application.
 

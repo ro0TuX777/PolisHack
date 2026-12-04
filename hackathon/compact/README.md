@@ -1,3 +1,5 @@
+> Hosted update, 4 December 2026: public /signin is active, both services are running the tested hackathon-demo revision, and native migrations report 43 ready checks. Public browser Sign In reaches Auth0. Real owner login and hosted consultation acceptance remain pending. See HOSTED_OPERATIONS.md and evidence/cloud-inventory.json for current state. The preparation record below includes earlier paused/build-pending checkpoints.
+
 # Lowest-cost Polis deployment candidate
 
 Target: **US$0/month on the owner's confirmed Northflank Sandbox plan**, subject to the platform accepting the exact free-plan configuration. No upgrade, paid resource creation or paid fallback is authorized. This supersedes the earlier US$84/month separate-service proposal.

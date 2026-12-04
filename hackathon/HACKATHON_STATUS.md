@@ -1,3 +1,5 @@
+> Current hosted status, 4 December 2026: public administrator sign-in is active at https://http--polis-web--yxmzvxbl74fy.code.run/signin . Web and math are running from hackathon-demo, native schema checks report 43 ready, and the browser Sign In button reaches Auth0. Real owner login and hosted LIVE/TEST consultation acceptance remain pending. See NORTHFLANK_READINESS.md for current evidence. The checkpoint record below predates activation.
+
 > Update, 4 December 2026: the earlier paid inventory is superseded by the owner-approved free-only compact design. US Central project and private 512 MiB PostgreSQL/4 GiB disk are created; two private application service configurations are created and paused, with Auth0 configured; hosted builds and end-to-end acceptance remain pending. Australia is not free-eligible. See NORTHFLANK_READINESS.md and hackathon/compact/ for current evidence and gates. Public launch is not approved.
 
 # Polis Hackathon status

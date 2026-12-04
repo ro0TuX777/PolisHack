@@ -3,42 +3,48 @@
   "teamId": "rootuxs-team",
   "environment": "Default",
   "region": "us-central",
-  "free_only_approval": true,
-  "public_launch_approved": false,
+  "free_only": true,
+  "activation_authorization": "Owner requested hosted login and stated the end goal is to move out of paused/private; interpreted as authorization for the required promotion and activation, within the existing free-only inventory.",
+  "candidate_commit": "4a4472bb614b8e2ee3723004b3c7662c6d15c64b",
   "services": [
     {
       "id": "polis-web",
       "plan": "nf-compute-20",
-      "instances": 0,
-      "disabledCI": true,
-      "publicPorts": 0,
-      "builds": 0,
-      "source": {
-        "projectUrl": "https://github.com/ro0TuX777/PolisHack",
-        "projectType": "github",
-        "projectBranch": "hackathon-dev",
-        "dockerFilePath": "/hackathon/compact/Dockerfile",
-        "dockerWorkDir": "/"
-      }
+      "instances": 1,
+      "source_branch": "hackathon-demo",
+      "deployed_sha": "4a4472bb614b8e2ee3723004b3c7662c6d15c64b",
+      "build_id": "tasty-mine-8576",
+      "rollout_status": "COMPLETED",
+      "public_ports": [
+        {
+          "name": "http",
+          "port": 5000,
+          "dns": "http--polis-web--yxmzvxbl74fy.code.run"
+        }
+      ],
+      "health_observed_at": "2026-12-04T00:50:51.089Z",
+      "running_instances": 1,
+      "restarts": 0,
+      "disabledCI": true
     },
     {
       "id": "polis-math",
       "plan": "nf-compute-20",
-      "instances": 0,
-      "disabledCI": true,
-      "publicPorts": 0,
-      "builds": 0,
-      "source": {
-        "projectUrl": "https://github.com/ro0TuX777/PolisHack",
-        "projectType": "github",
-        "projectBranch": "hackathon-dev",
-        "dockerFilePath": "/hackathon/compact/math.Dockerfile",
-        "dockerWorkDir": "/"
-      }
+      "instances": 1,
+      "source_branch": "hackathon-demo",
+      "deployed_sha": "4a4472bb614b8e2ee3723004b3c7662c6d15c64b",
+      "build_id": "grey-bucket-6387",
+      "rollout_status": "COMPLETED",
+      "public_ports": [],
+      "health_observed_at": "2026-12-04T00:50:53.051Z",
+      "running_instances": 1,
+      "restarts": 0,
+      "disabledCI": true
     }
   ],
   "database": {
     "id": "polis-db",
+    "logical_database": "polis_hackathon",
     "status": "running",
     "deployment": {
       "replicas": 1,
@@ -53,12 +59,37 @@
       "externalAccessEnabled": false,
       "vpcAccessible": false
     },
-    "version": "17"
+    "native_schema_checks_ready": 43,
+    "original_provider_database_preserved": true
   },
-  "repositoryAccess": {
-    "publicRepo": true,
-    "accessible": true,
-    "reason": "public"
+  "migration_job": {
+    "id": "polis-migrate",
+    "build_id": "visionary-run-2534",
+    "successful_run_id": "96dcc4c8-7813-4d85-baa2-d9d4ec80bea7",
+    "status": "SUCCESS",
+    "manual_only": true
   },
-  "scope": "Provisioned configuration only. No hosted application build, migrations, auth or application health qualification yet."
+  "public_checks": [
+    {
+      "path": "/signin",
+      "status": 200,
+      "tls_verified": true
+    },
+    {
+      "path": "/api/v3/testDatabase",
+      "status": 200,
+      "tls_verified": true
+    }
+  ],
+  "browser_checks": "hosted-login-browser.json",
+  "real_owner_signin_verified": false,
+  "hosted_live_consultation_prepared": false,
+  "limitations": [
+    "Actual administrator callback, native account creation, moderation, exports and hosted consultation/voting acceptance require real owner sign-in.",
+    "Dedicated logical database URLs are encrypted derived values; refresh the two target groups if addon credentials rotate."
+  ],
+  "rollback_builds": {
+    "web": "likeable-beef-3195",
+    "math": "second-hook-3670"
+  }
 }

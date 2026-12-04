@@ -1,39 +1,78 @@
 # Northflank readiness — 4 December 2026
 
-## Current decision
+## Current result
 
-Owner confirmed Sandbox/free and approved free-only provisioning, then explicitly approved US Central after Australia Southeast returned HTTP 409: `Region does not support free projects.` No paid fallback or plan upgrade is authorized. Public launch and promotion to hackathon-demo remain separately gated.
+Public administrator sign-in is active:
+https://http--polis-web--yxmzvxbl74fy.code.run/signin
 
-The US$84/month separate-service proposal is superseded by the compact two-service design. Target cash cost: US$0/month under Sandbox. Its public list-price equivalent is US$16.20/month compute plus about US$0.47/month for 4 GiB disk, before ancillary usage. That equivalent is not an approved charge. Stop on billing, quota or upgrade errors.
+The owner's request to provide hosted login and move out of paused/private was
+treated as authorization to promote the tested candidate and activate web HTTPS,
+within the existing free-only inventory. No paid fallback or plan upgrade was
+performed. Both application services are running; database and math are private.
 
 | Check | Result |
 |---|---|
-| Skill | Usable: /Users/vinsoncornejo/.codex/skills/northflank/SKILL.md |
-| CLI | northflank/nf 0.17.0, installed and working |
-| Authentication | Working, team rootuxs-team |
-| Project | polis-hackathon, us-central, Default environment; created and read back |
-| Database | polis-db PostgreSQL 17, nf-compute-20, 512 MiB/.2 CPU, one replica, 4 GiB disk; running; TLS enabled, external/VPC access disabled |
-| Database minimum | 256 MiB/.1 CPU rejected: Invalid PostgreSQL addon CPU size: Received 0.1, must be >=0.2. Supported minimum accepted without billing/upgrade request |
-| Application services | polis-web and polis-math created, nf-compute-20; both scaled to zero, CI/CD disabled, zero builds, no public ports |
-| Git integration | Read-only repository-access check confirms publicRepo=true, accessible=true, reason=public for ro0TuX777/PolisHack on hackathon-dev; linked account is not needed for public clone |
-| Auth0 Free | CLI 1.40.0 authenticated to dev-384d8r1a5dka61ng.us.auth0.com; dedicated SPA/API/login Action configured and read back; public auth inputs saved on paused polis-web; no paid features enabled |
-| Public deployment | Not launched |
-| enpea-demo | Explicitly deleted after owner confirmation; unrelated to Polis |
+| Skill / CLI | Usable Northflank skill; northflank/nf 0.17.0 authenticated to rootuxs-team |
+| Project | polis-hackathon, US Central, Default environment |
+| polis-web | nf-compute-20, 512 MiB/.2 CPU, one running instance, public HTTPS on port 5000 |
+| polis-math | nf-compute-20, 512 MiB/.2 CPU, one running private instance |
+| polis-db | PostgreSQL 17, nf-compute-20, 512 MiB/.2 CPU, one replica, 4 GiB disk; TLS, no external/VPC exposure |
+| Schema | Dedicated logical polis_hackathon DB; native runner reports 43 ready checks; regular app login granted table/sequence access |
+| Migration job | polis-migrate, manual-only, nf-compute-20; finished successfully, no cron or ongoing job run |
+| Secrets | Restricted runtime groups, distinct hosted participant keys, administrator DB credentials restricted to migration job |
+| Source | hackathon-demo at 4a4472bb614b8e2ee3723004b3c7662c6d15c64b; CI/CD disabled for controlled rollouts |
+| Web build | tasty-mine-8576, SUCCESS; rollout COMPLETED |
+| Math build | grey-bucket-6387, SUCCESS; rollout COMPLETED |
+| Application health | Public /signin and /api/v3/testDatabase return HTTP 200 over verified HTTPS; active containers have zero restarts |
+| Auth0 | Dedicated SPA/API/deployed claims Action configured; public browser click reaches the tenant's username login form |
+| Human owner login | Pending: real credentials, callback/token exchange and native account/permissions not yet verified |
+| Hosted LIVE consultation | Pending real owner sign-in; no shareable voting URL claimed yet |
+| enpea-demo | Previously deleted with explicit owner approval; unrelated to Polis |
 
-## Local qualification
+## Cost and placement
 
-Compact production API and static server share one container. Python math remains separate. Under 512 MiB/.2 CPU application caps and stricter 256 MiB/.1 CPU local PostgreSQL cap, 50 concurrent synthetic participants completed 600 votes without errors in 21.269 seconds (p95 3.001 s). Desktop/mobile Chrome native map, You marker, voting, admin login/report and authenticated CSV passed. Supervisor failure and database/web/math restart preserved TEST counts. Original LIVE remains exactly 12 seeds and zero votes.
+The owner confirmed Sandbox/free. Target cash cost remains US$0/month under that
+plan. Three nf-compute-20 runtimes have a public list-price equivalent of
+US$16.20/month plus approximately US$0.47/month disk, before ancillary usage.
+That equivalent is not an approved charge. No billing or upgrade request was
+accepted. Retain the free plan, one instance per service, no autoscaling, and stop
+if a future operation requires paid usage or an upgrade. This supersedes the
+older US$84/month separate-service proposal.
 
-The existing upstream math image is runtime-qualified. A root-context hosted Dockerfile adapter is prepared but its local rebuild ran out of Docker VM space and was cancelled. Do not claim it has built. No global image/cache/volume pruning was performed; only known cache records produced by this task were removed.
+Australia Southeast rejected free project creation. The owner explicitly approved
+US Central instead; consultation data is hosted in the United States. The original
+256 MiB database plan was rejected by PostgreSQL's .2 CPU minimum; the accepted
+minimum is 512 MiB.
 
-Repository: https://github.com/ro0TuX777/PolisHack, hackathon-dev. No hackathon-demo promotion. Configuration, evidence and Auth0 preparation are in hackathon/compact/.
+## Database recovery and retained state
 
-## Remaining gates
+Northflank's initial DB includes monitoring extensions in public. The native
+migration guard correctly refused to adopt them as Polis. They were preserved.
+A clean logical database was created inside the same addon, using TEMPLATE
+template0, and migrated with the native Rust runner; no reset/deletion occurred.
 
-Auth0 configuration is complete. Verify build eligibility, qualify hosted images, link private DB secrets/TLS CA, inject stable participant signing keys, apply/check migrations, and perform hosted acceptance, including actual Auth0 browser login/logout and callback/token checks. Keep all application ports private until public launch approval. Never deploy the development OIDC simulator.
+The two target secret groups contain encrypted URLs selecting the logical DB.
+Refresh their DATABASE_URL values after addon credential rotation; linked base
+credentials alone cannot rewrite the derived database path. See
+hackathon/compact/HOSTED_OPERATIONS.md for scope, rotation and rollback.
 
-Sources: https://northflank.com/pricing , https://api.northflank.com/v1/plans , https://auth0.com/pricing .
+## Validation and remaining work
 
-Read-back evidence: hackathon/compact/evidence/cloud-inventory.json. Both application services are paused, deployment.instances=0, disabledCI=true and disabledCD=true; no builds have run. The configured default build plan is not a free-build entitlement check. Do not trigger hosted builds until Sandbox build eligibility has been verified.
+Local compact qualification passed 50 concurrent synthetic participants/600 votes,
+desktop/mobile map and voting, administrator/report/export permission checks,
+process-failure supervision and persistence. Hosted image builds, schema checks,
+verified DB TLS, public HTTP health and sign-in-to-Auth0 browser redirect passed.
+The earlier local math rebuild disk failure is resolved by successful hosted
+builds of the root-context adapter. No unrelated local volumes were pruned.
 
-Auth0 evidence: hackathon/compact/evidence/auth0-configuration.json and auth0-login-preflight.json. Three synthetic server Action checks passed; a cookie-preserving HTTP PKCE request reaches the hosted login form. Chrome navigation timed out; real end-to-end browser sign-in is not yet qualified.
+Do not claim full hosted acceptance from a login form. The owner must complete
+real sign-in; then verify callback/logout and native account creation, prepare
+the approved 12-statement LIVE consultation with zero synthetic votes, and run
+separate TEST voting/map/moderation/export checks. Actual cloud concurrency and
+physical mobile-device compatibility are not yet qualified.
+
+Evidence: hackathon/compact/evidence/cloud-inventory.json,
+hosted-login-browser.json, hosted-signin.png and auth0-configuration.json.
+
+Sources: https://northflank.com/pricing , https://api.northflank.com/v1/plans ,
+https://auth0.com/pricing .

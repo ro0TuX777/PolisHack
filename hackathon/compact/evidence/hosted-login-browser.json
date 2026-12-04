@@ -1,0 +1,8 @@
+{
+  "scope": "Public Polis sign-in page and redirect to Auth0 only. No user credentials submitted or token exchange performed.",
+  "public_signin_status": 200,
+  "signin_button_visible": true,
+  "auth0_redirect_host": "dev-384d8r1a5dka61ng.us.auth0.com",
+  "auth0_username_input_visible": true,
+  "status": "PASS"
+}
