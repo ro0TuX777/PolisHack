@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "native_signing_key_resolution": true,
+  "jwks_configured": true,
+  "native_accounts": 0,
+  "rollout_status": "COMPLETED",
+  "scope": "Native server signing-key resolution after configuring missing JWKS_URI. Native-account count is aggregate only; real browser login completion needs confirmation."
+}

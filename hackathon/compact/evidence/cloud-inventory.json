@@ -91,5 +91,12 @@
   "rollback_builds": {
     "web": "likeable-beef-3195",
     "math": "second-hook-3670"
+  },
+  "authentication_runtime_correction": {
+    "missing_setting": "JWKS_URI",
+    "configured": true,
+    "native_signing_key_resolution": "PASS",
+    "evidence": "jwks-runtime-fix.json",
+    "real_owner_signin_retry_required": true
   }
 }

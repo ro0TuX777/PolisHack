@@ -19,7 +19,8 @@ returns to `window.location.origin`, not a separate `/callback` path.
 
 Create an RS256 custom API with identifier `https://polis-hackathon/api`, no
 offline access, and use that identifier as AUTH_AUDIENCE. Set AUTH_ISSUER to the
-tenant HTTPS issuer including its trailing slash, AUTH_CLIENT_ID to the SPA's
+tenant HTTPS issuer including its trailing slash, JWKS_URI to the issuer's
+`.well-known/jwks.json` signing-key URL, AUTH_CLIENT_ID to the SPA's
 public client ID, and AUTH_NAMESPACE to `https://pol.is/`. The public SPA has no
 client secret to inject. Values are build-time inputs for the static clients as
 well as runtime inputs for the API.
@@ -66,3 +67,19 @@ Sources: [Application settings](https://auth0.com/docs/get-started/applications/
 Evidence: ../evidence/auth0-configuration.json and
 ../evidence/auth0-login-preflight.json. These checks do not verify the tenant's
 billing entitlement or claim complete hosted end-to-end authentication.
+
+## Hosted login configuration correction — 4 December 2026
+
+The first real Google sign-in exposed a missing server JWKS_URI. Auth0 accepted
+credentials, but native JWT validation could not resolve signing keys and returned
+401; the frontend's automatic login redirect repeated. The runtime setting was
+added without changing existing variables or authentication checks. A new web
+rollout completed, and the native jwks-rsa client successfully resolved a real
+Auth0 public signing key from inside the hosted container. No passwords or user
+tokens were accessed. Evidence: ../evidence/jwks-runtime-fix.json. Real browser
+callback completion still requires the owner to retry sign-in.
+
+Future deployment qualification must verify AUTH_ISSUER, AUTH_AUDIENCE and
+JWKS_URI together, and resolve a signing key from inside the native API runtime
+before claiming authenticated hosted acceptance. Reaching Auth0's login form
+alone does not verify the server's JWT configuration.

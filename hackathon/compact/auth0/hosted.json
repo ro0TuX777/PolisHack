@@ -6,5 +6,6 @@
   "namespace": "https://pol.is/",
   "application_name": "Polis Hackathon Admin",
   "api_id": "6b12073952a369db63fbfdaf",
-  "action_id": "e9a60564-e436-4aad-a77e-95d985c2a2f5"
+  "action_id": "e9a60564-e436-4aad-a77e-95d985c2a2f5",
+  "jwks_uri": "https://dev-384d8r1a5dka61ng.us.auth0.com/.well-known/jwks.json"
 }

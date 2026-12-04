@@ -76,3 +76,13 @@ hosted-login-browser.json, hosted-signin.png and auth0-configuration.json.
 
 Sources: https://northflank.com/pricing , https://api.northflank.com/v1/plans ,
 https://auth0.com/pricing .
+
+## Login-loop correction
+
+The first real owner sign-in exposed a missing API JWKS_URI. Google/Auth0
+credentials succeeded, but backend signing-key resolution failed and the
+frontend retried sign-in after 401 responses. JWKS_URI is now configured, the
+web rollout completed, and native jwks-rsa key resolution passed inside the
+hosted service. Credentials were not changed and token verification was not
+relaxed. Owner retry is needed to verify the real callback/account flow.
+Evidence: hackathon/compact/evidence/jwks-runtime-fix.json.

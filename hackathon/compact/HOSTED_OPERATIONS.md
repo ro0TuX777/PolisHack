@@ -69,7 +69,10 @@ visitors do not need Auth0 registration to participate in a consultation.
 Before exposing the web port, check the native API/database endpoint and static
 admin page, the migration ledger, TLS, and worker process health. Public HTTPS
 belongs only on the web service's HTTP port 5000. Keep the database and math
-worker private. The administrator route is /signin. Do not claim owner login,
+worker private. The administrator route is /signin. The native API also requires JWKS_URI,
+which must match the Auth0 issuer discovery document's jwks_uri. Verify native
+signing-key resolution inside the container; a reachable login form alone does
+not test backend token verification. Do not claim owner login,
 moderation, exports or a live seeded consultation from an HTTP 200 alone.
 
 The hosted database was empty of conversations/votes after initialization.
