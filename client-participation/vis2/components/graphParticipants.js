@@ -5,6 +5,7 @@ import { VictoryAnimation } from "victory-core";
 
 const Participant = ({ ptpt, tweenX, tweenY }) => {
   let picSize = ptpt.picture_size;
+  const labelOnLeft = tweenX > globals.side - 60;
   return (
     <g
       transform={"translate(" + tweenX + "," + tweenY + ")"}
@@ -27,7 +28,16 @@ const Participant = ({ ptpt, tweenX, tweenY }) => {
         height={picSize * globals.ptptoiScaleFactor}
       />
       {ptpt.isSelf ? (
-        <text x={20} y={5} fill="#0077b6" stroke="white" strokeWidth={3} paintOrder="stroke" fontSize={14}>
+        <text
+          x={labelOnLeft ? -20 : 20}
+          y={5}
+          textAnchor={labelOnLeft ? "end" : "start"}
+          fill="#0077b6"
+          stroke="white"
+          strokeWidth={3}
+          paintOrder="stroke"
+          fontSize={14}
+        >
           You
         </text>
       ) : null}

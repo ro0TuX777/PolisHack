@@ -208,3 +208,14 @@ test("hull labels tolerate a temporarily missing group vote record", () => {
   assert.doesNotThrow(() => renderToStaticMarkup(element));
   assert.deepEqual(elements(element, "text"), []);
 });
+
+const GraphParticipants = load(path.resolve(__dirname, "../graphParticipants.js")).default;
+for (const [x, labelX, anchor] of [[680, -20, "end"], [30, 20, "start"]]) {
+  test(`self label stays inside the map near x=${x}`, () => {
+    const html = renderToStaticMarkup(React.createElement(GraphParticipants, {
+      points: [], ptptois: [{ isSelf: true, bid: -1, picture_size: 48, x, y: 30 }]
+    }));
+    assert.match(html, /data-testid="participant-self-marker"/);
+    assert.match(html, new RegExp('<text x="' + labelX + '"[^>]*text-anchor="' + anchor + '"[^>]*>You</text>'));
+  });
+}
