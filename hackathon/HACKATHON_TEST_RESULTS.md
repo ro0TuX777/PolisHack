@@ -1,3 +1,5 @@
+> Current hosted status — 4 December 2026: real owner Google/Auth0 login is confirmed. Public LIVE is https://http--polis-web--yxmzvxbl74fy.code.run/7ufmwxfvfd with 12 exact approved seeds and no synthetic votes. Hosted TEST desktop/mobile Chrome voting, moving You marker, report rendering, CSV access denial and analytics checks pass. Free-only Sandbox inventory is unchanged. Broader connection-fanout/sustained capacity, physical devices and direct hosted owner-browser moderation/export/logout remain unqualified. See NORTHFLANK_READINESS.md and compact/HOSTED_OPERATIONS.md for current evidence. The checkpoint record below is historical.
+
 # Historical baseline qualification and PRD-01 update
 
 4 December 2026. Synthetic engineering data only. Incomplete qualification.

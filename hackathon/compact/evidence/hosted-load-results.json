@@ -1,0 +1,26 @@
+{
+  "status": "FAIL",
+  "participants_completed": 40,
+  "vote_requests_completed": 480,
+  "errors": [
+    "<urlopen error [Errno 8] nodename nor servname provided, or not known>",
+    "The read operation timed out",
+    "The read operation timed out",
+    "The read operation timed out",
+    "The read operation timed out",
+    "The read operation timed out",
+    "The read operation timed out",
+    "The read operation timed out",
+    "The read operation timed out",
+    "The read operation timed out"
+  ],
+  "elapsed_seconds": 65.534,
+  "latency_seconds": {
+    "p50": 1.488,
+    "p95": 4.331,
+    "max": 4.485
+  },
+  "math_participants": 49,
+  "groups": 2,
+  "scope": "50 synthetic clients on explicitly labelled hosted TEST; no LIVE writes. One burst is not a sustained capacity guarantee."
+}

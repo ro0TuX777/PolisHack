@@ -1,0 +1,27 @@
+{
+  "source_commit": "5242f052dd3a8744bd53be0af4ece88789e977b5",
+  "web_build": "smooth-road-4194",
+  "problems": [
+    "A null completed preload response arriving before the bundle left initialization pending.",
+    "participationInit returned a cached math wrapper where the client expected its math record.",
+    "Hull labels indexed group votes by centroid position; native sparse group IDs 1 and 2 caused a rendering exception.",
+    "The You label could be clipped when the marker approached the right map edge."
+  ],
+  "changes": [
+    "Distinguish absent and completed nullable preload fields.",
+    "Unwrap cached math records at the client boundary for both response timings.",
+    "Retain native group IDs on centroids and join labels by ID.",
+    "Place the You label to the left near the right edge, preserving marker coordinates."
+  ],
+  "regression_tests": {
+    "targeted_tests": 49,
+    "passed": 49,
+    "failed": 0,
+    "reproduced_before_fix": [
+      "4 of 9 new preload cases failed against the original helper.",
+      "Both sparse/missing-group label cases failed against the original renderer.",
+      "Both new explicit label-anchor cases failed before the boundary placement fix."
+    ]
+  },
+  "scope": "Client initialization and identity-to-label mapping only. Native vote routing, projection coordinates, clustering, data and approved statements are unchanged."
+}

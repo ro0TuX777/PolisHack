@@ -5,15 +5,15 @@
   "region": "us-central",
   "free_only": true,
   "activation_authorization": "Owner requested hosted login and stated the end goal is to move out of paused/private; interpreted as authorization for the required promotion and activation, within the existing free-only inventory.",
-  "candidate_commit": "4a4472bb614b8e2ee3723004b3c7662c6d15c64b",
+  "candidate_commit": "5242f052dd3a8744bd53be0af4ece88789e977b5",
   "services": [
     {
       "id": "polis-web",
       "plan": "nf-compute-20",
       "instances": 1,
       "source_branch": "hackathon-demo",
-      "deployed_sha": "4a4472bb614b8e2ee3723004b3c7662c6d15c64b",
-      "build_id": "tasty-mine-8576",
+      "deployed_sha": "5242f052dd3a8744bd53be0af4ece88789e977b5",
+      "build_id": "smooth-road-4194",
       "rollout_status": "COMPLETED",
       "public_ports": [
         {
@@ -22,7 +22,7 @@
           "dns": "http--polis-web--yxmzvxbl74fy.code.run"
         }
       ],
-      "health_observed_at": "2026-12-04T00:50:51.089Z",
+      "health_observed_at": "2026-12-04T02:10:20.422Z",
       "running_instances": 1,
       "restarts": 0,
       "disabledCI": true
@@ -36,7 +36,7 @@
       "build_id": "grey-bucket-6387",
       "rollout_status": "COMPLETED",
       "public_ports": [],
-      "health_observed_at": "2026-12-04T00:50:53.051Z",
+      "health_observed_at": "2026-12-04T01:54:18.771Z",
       "running_instances": 1,
       "restarts": 0,
       "disabledCI": true
@@ -79,17 +79,28 @@
       "path": "/api/v3/testDatabase",
       "status": 200,
       "tls_verified": true
+    },
+    {
+      "path": "/7ufmwxfvfd",
+      "status": 200,
+      "tls_verified": true
+    },
+    {
+      "path": "/9bijaantr3",
+      "status": 200,
+      "tls_verified": true
     }
   ],
-  "browser_checks": "hosted-login-browser.json",
-  "real_owner_signin_verified": false,
-  "hosted_live_consultation_prepared": false,
+  "browser_checks": "hosted-browser-results.json",
+  "real_owner_signin_verified": true,
+  "hosted_live_consultation_prepared": true,
   "limitations": [
-    "Actual administrator callback, native account creation, moderation, exports and hosted consultation/voting acceptance require real owner sign-in.",
+    "Actual hosted owner-browser moderation, CSV download and logout are not exercised by the anonymous harness; local owner/export checks passed.",
+    "50 logical HTTP/2 clients passed; independent connection runs had DNS/timeouts. Cold connection fanout, sustained capacity and physical devices remain unqualified.",
     "Dedicated logical database URLs are encrypted derived values; refresh the two target groups if addon credentials rotate."
   ],
   "rollback_builds": {
-    "web": "likeable-beef-3195",
+    "web": "tasty-mine-8576",
     "math": "second-hook-3670"
   },
   "authentication_runtime_correction": {
@@ -97,6 +108,9 @@
     "configured": true,
     "native_signing_key_resolution": "PASS",
     "evidence": "jwks-runtime-fix.json",
-    "real_owner_signin_retry_required": true
-  }
+    "real_owner_signin_retry_required": false
+  },
+  "login_browser_checks": "hosted-login-browser.json",
+  "live_conversation_id": "7ufmwxfvfd",
+  "test_conversation_id": "9bijaantr3"
 }

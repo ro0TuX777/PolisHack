@@ -1,0 +1,18 @@
+{
+  "status": "FAIL",
+  "participants_completed": 49,
+  "vote_requests_completed": 588,
+  "errors": [
+    "HTTPS request timeout"
+  ],
+  "elapsed_seconds": 45.531,
+  "latency_seconds": {
+    "p50": 0.999,
+    "p95": 3.746,
+    "max": 4.019
+  },
+  "math_participants_before": 49,
+  "math_participants": 98,
+  "groups": 2,
+  "scope": "50 additional concurrent synthetic clients, persistent HTTPS and one initial DNS lookup. Existing failed-run TEST activity retained. No LIVE writes. One burst is not a sustained capacity guarantee."
+}

@@ -20,13 +20,13 @@ performed. Both application services are running; database and math are private.
 | Schema | Dedicated logical polis_hackathon DB; native runner reports 43 ready checks; regular app login granted table/sequence access |
 | Migration job | polis-migrate, manual-only, nf-compute-20; finished successfully, no cron or ongoing job run |
 | Secrets | Restricted runtime groups, distinct hosted participant keys, administrator DB credentials restricted to migration job |
-| Source | hackathon-demo at 4a4472bb614b8e2ee3723004b3c7662c6d15c64b; CI/CD disabled for controlled rollouts |
-| Web build | tasty-mine-8576, SUCCESS; rollout COMPLETED |
+| Source | hackathon-demo at 5242f052dd3a8744bd53be0af4ece88789e977b5; web uses the preload/group-label fixes, math retains 4a4472bb6; CI/CD disabled |
+| Web build | smooth-road-4194, SUCCESS; rollout COMPLETED |
 | Math build | grey-bucket-6387, SUCCESS; rollout COMPLETED |
 | Application health | Public /signin and /api/v3/testDatabase return HTTP 200 over verified HTTPS; active containers have zero restarts |
 | Auth0 | Dedicated SPA/API/deployed claims Action configured; public browser click reaches the tenant's username login form |
-| Human owner login | Pending: real credentials, callback/token exchange and native account/permissions not yet verified |
-| Hosted LIVE consultation | Pending real owner sign-in; no shareable voting URL claimed yet |
+| Human owner login | Confirmed: owner completed Google/Auth0 sign-in; native owner account and OIDC mapping exist |
+| Hosted LIVE consultation | https://http--polis-web--yxmzvxbl74fy.code.run/7ufmwxfvfd — 12 exact approved seeds, zero synthetic votes |
 | enpea-demo | Previously deleted with explicit owner approval; unrelated to Polis |
 
 ## Cost and placement
@@ -65,14 +65,28 @@ verified DB TLS, public HTTP health and sign-in-to-Auth0 browser redirect passed
 The earlier local math rebuild disk failure is resolved by successful hosted
 builds of the root-context adapter. No unrelated local volumes were pruned.
 
-Do not claim full hosted acceptance from a login form. The owner must complete
-real sign-in; then verify callback/logout and native account creation, prepare
-the approved 12-statement LIVE consultation with zero synthetic votes, and run
-separate TEST voting/map/moderation/export checks. Actual cloud concurrency and
-physical mobile-device compatibility are not yet qualified.
+The owner completed real sign-in after the JWKS correction; the native owner
+account and OIDC mapping are confirmed. Hosted LIVE and clearly labelled TEST
+consultations were created through native handlers under that owner. LIVE has
+12 exact approved seeds and zero votes. Visitors can vote without registering;
+new statements require moderation, and raw exports remain access-controlled.
 
-Evidence: hackathon/compact/evidence/cloud-inventory.json,
-hosted-login-browser.json, hosted-signin.png and auth0-configuration.json.
+Hosted qualification completed 50 logical participants/600 votes over one
+verified HTTP/2 connection in 15.523 seconds (vote p95 2.419 seconds), producing
+two native opinion groups. Earlier independent-connection and HTTP/1.1 runs had
+DNS/timeouts and are retained as failures. Cold connection fanout, sustained
+capacity and physical mobile devices remain unqualified. Hosted owner-browser
+moderation/export and logout still require direct human verification; local
+administrator/report/export checks passed. Hosted TEST desktop/mobile Chrome checks pass: anonymous Agree/Disagree/Pass,
+visible and moving You marker, native aggregate report, denied anonymous/nonowner
+CSV access, no browser runtime errors and no participant analytics requests.
+The web includes the tested preload and sparse-group-label compatibility fixes.
+All 49 targeted unit/component tests pass.
+
+Evidence: hackathon/compact/evidence/cloud-inventory.json, hosted-consultations.json,
+hosted-acceptance-snapshot.json, hosted-browser-results.json, hosted-rendering-fixes.json,
+hosted-load-*-results.json, hosted-qr-verification.json and hosted screenshots.
+Earlier failed load/browser runs are retained. Public LIVE QR: compact/evidence/LIVE-QR.png.
 
 Sources: https://northflank.com/pricing , https://api.northflank.com/v1/plans ,
 https://auth0.com/pricing .
@@ -84,5 +98,5 @@ credentials succeeded, but backend signing-key resolution failed and the
 frontend retried sign-in after 401 responses. JWKS_URI is now configured, the
 web rollout completed, and native jwks-rsa key resolution passed inside the
 hosted service. Credentials were not changed and token verification was not
-relaxed. Owner retry is needed to verify the real callback/account flow.
+relaxed. The owner retried successfully; native account creation and the OIDC mapping are confirmed.
 Evidence: hackathon/compact/evidence/jwks-runtime-fix.json.

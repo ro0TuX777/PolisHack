@@ -1,0 +1,28 @@
+{
+  "results": [
+    {
+      "name": "Hosted desktop TEST map and You marker",
+      "status": "FAIL",
+      "detail": "locator.waitFor: Timeout 30000ms exceeded."
+    },
+    {
+      "name": "Hosted mobile anonymous Agree, Disagree and Pass",
+      "status": "FAIL",
+      "detail": "locator.waitFor: Timeout 30000ms exceeded."
+    },
+    {
+      "name": "Hosted native synthetic aggregate report",
+      "status": "PASS"
+    },
+    {
+      "name": "Raw CSV denies anonymous and non-owner TEST participant",
+      "status": "PASS"
+    },
+    {
+      "name": "No participant analytics requests",
+      "status": "PASS"
+    }
+  ],
+  "externalRequests": [],
+  "scope": "Hosted TEST only, verified HTTPS; mobile Chrome emulation. No LIVE voting or owner credential access. Authenticated-owner CSV download is not exercised by this harness."
+}

@@ -1,0 +1,40 @@
+{
+  "results": [
+    {
+      "name": "Hosted desktop TEST map and You marker",
+      "status": "PASS"
+    },
+    {
+      "name": "Hosted mobile anonymous Agree, Disagree and Pass",
+      "status": "PASS"
+    },
+    {
+      "name": "Hosted native synthetic aggregate report",
+      "status": "PASS"
+    },
+    {
+      "name": "Raw CSV denies anonymous and non-owner TEST participant",
+      "status": "PASS"
+    },
+    {
+      "name": "No browser runtime errors",
+      "status": "FAIL",
+      "detail": "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+    },
+    {
+      "name": "No participant analytics requests",
+      "status": "PASS"
+    }
+  ],
+  "externalRequests": [],
+  "pageErrors": [
+    "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+  ],
+  "mobileMarkerPositions": [
+    "translate(351.69976861088514,165.03979510252043)",
+    "translate(363.63182998040475,80.510907283747)",
+    "translate(357.84254769125147,143.30081123966195)"
+  ],
+  "checked_at": "2026-12-04T02:03:08.306Z",
+  "scope": "Hosted TEST only, verified HTTPS; mobile Chrome emulation. No LIVE voting or owner credential access. Authenticated-owner CSV download is not exercised by this harness."
+}

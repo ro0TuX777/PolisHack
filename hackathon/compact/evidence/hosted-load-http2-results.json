@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "participants_completed": 50,
+  "vote_requests_completed": 600,
+  "errors": [],
+  "elapsed_seconds": 15.523,
+  "latency_seconds": {
+    "p50": 1.182,
+    "p95": 2.419,
+    "max": 2.624
+  },
+  "math_participants_before": 98,
+  "math_participants": 148,
+  "groups": 2,
+  "transport": "50 logical clients multiplexed over one verified HTTP/2 TLS session",
+  "scope": "50 additional concurrent synthetic clients. Prior failed runs retained. No LIVE writes. HTTP/2 mode isolates application concurrency from TLS connection fanout; cold-connection fanout and sustained capacity are not proven by this run."
+}

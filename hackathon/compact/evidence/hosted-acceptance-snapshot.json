@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-12-04T02:02:57.992Z",
+  "scope": "Read-only aggregate snapshot. TEST activity is synthetic; LIVE has exact approved content and no votes.",
+  "consultations": [
+    {
+      "conversation_id": "7ufmwxfvfd",
+      "topic": "New Zealand's Parliamentary Term",
+      "description": "What should the length of New Zealand's parliamentary term be, and how should it be determined?\n\nThis consultation explores public preferences regarding the length of New Zealand's parliamentary term and how that term should be determined.\n\nYou will be presented with a series of statements. For each statement, select Agree, Disagree or Pass.\n\nYour responses contribute to an evolving opinion map, helping identify shared perspectives, areas of disagreement and potential common ground among participants.\n\nThis is a non-binding demonstration of public consultation technology, not an official election or referendum. Please do not submit personal or confidential information.",
+      "auth_needed_to_vote": false,
+      "auth_needed_to_write": false,
+      "is_data_open": false,
+      "strict_moderation": true,
+      "is_active": true,
+      "is_draft": false,
+      "owned_by_real_oidc_user": true,
+      "statements": 12,
+      "seeds": 12,
+      "votes": 0,
+      "voters": 0,
+      "seed_texts": [
+        "The existing three-year term for Parliament should be retained.",
+        "Parliament should be elected every year.",
+        "The term of Parliament should be extended to four years.",
+        "One-third of MPs should face election each year on a rotating basis.",
+        "The term of Parliament should be extended to five years.",
+        "Voters should be able to decide the length of each parliamentary term.",
+        "Parliament should continue until voters choose to hold the next election.",
+        "Elections should be held at fixed dates every four years.",
+        "Voters should be able to trigger an early election by public vote.",
+        "Elections should be held at fixed dates every five years.",
+        "Parliament should be required to seek voter approval before extending its term.",
+        "The length of a parliamentary term should be decided by a nationwide vote."
+      ]
+    },
+    {
+      "conversation_id": "9bijaantr3",
+      "topic": "[TEST \u2014 SYNTHETIC ONLY] New Zealand's Parliamentary Term",
+      "description": "SYNTHETIC ENGINEERING TEST ONLY \u2014 not real consultation responses.\n\nWhat should the length of New Zealand's parliamentary term be, and how should it be determined?\n\nThis consultation explores public preferences regarding the length of New Zealand's parliamentary term and how that term should be determined.\n\nYou will be presented with a series of statements. For each statement, select Agree, Disagree or Pass.\n\nYour responses contribute to an evolving opinion map, helping identify shared perspectives, areas of disagreement and potential common ground among participants.\n\nThis is a non-binding demonstration of public consultation technology, not an official election or referendum. Please do not submit personal or confidential information.",
+      "auth_needed_to_vote": false,
+      "auth_needed_to_write": false,
+      "is_data_open": false,
+      "strict_moderation": true,
+      "is_active": true,
+      "is_draft": false,
+      "owned_by_real_oidc_user": true,
+      "statements": 12,
+      "seeds": 12,
+      "votes": 1746,
+      "voters": 152,
+      "seed_texts": [
+        "The existing three-year term for Parliament should be retained.",
+        "Parliament should be elected every year.",
+        "The term of Parliament should be extended to four years.",
+        "One-third of MPs should face election each year on a rotating basis.",
+        "The term of Parliament should be extended to five years.",
+        "Voters should be able to decide the length of each parliamentary term.",
+        "Parliament should continue until voters choose to hold the next election.",
+        "Elections should be held at fixed dates every four years.",
+        "Voters should be able to trigger an early election by public vote.",
+        "Elections should be held at fixed dates every five years.",
+        "Parliament should be required to seek voter approval before extending its term.",
+        "The length of a parliamentary term should be decided by a nationwide vote."
+      ]
+    }
+  ]
+}
